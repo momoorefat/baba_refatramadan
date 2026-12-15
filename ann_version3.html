@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --primary: #1e4d3b;
+      --primary-light: #e8f1ed;
+      --accent: #b89342;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #143629 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(30, 77, 59, 0.15);
+      margin-bottom: 22px;
+    }
+
+    .hero-photo {
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 48% 22%;
+      border: 4px solid var(--accent);
+      margin: 0 auto 16px;
+      display: block;
+      background: #275e49;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3e5c2;
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-bio {
+      font-size: 0.96rem;
+      color: #f3e5c2;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 0.98rem;
+      color: #e5ece9;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .dhikr-card {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dhikr-card:active { transform: scale(0.99); }
+
+    .dhikr-card.done {
+      opacity: 0.55;
+      background: var(--primary-light);
+      border-color: #b7d4c8;
+    }
+
+    .dhikr-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      line-height: 2;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+    }
+
+    .count-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .dhikr-card.done .count-pill {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tasbih-box {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .tasbih-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .dhikr-choice {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .dhikr-choice.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .active-dhikr-label {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 18px;
+      min-height: 2.2rem;
+    }
+
+    .tasbih-circle {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary), #143629);
+      color: #fff;
+      border: 5px solid var(--accent);
+      font-size: 2.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(30, 77, 59, 0.22);
+      user-select: none;
+    }
+
+    .tasbih-circle:active { transform: scale(0.97); }
+
+    .tasbih-circle span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 18px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .bottom-box {
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .bottom-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .bottom-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-share { background: var(--primary); color: #fff; }
+    .btn-bot { background: #25D366; color: #fff; }
+    .btn-download { background: #334155; color: #fff; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 1. Tribute Header -->
+  <header class="hero">
+    <img id="fatherPhoto" class="hero-photo" alt="صورة الوالد" onerror="this.style.display='none'">
+    <div class="badge" id="badgeText"></div>
+    <h1 id="fatherName"></h1>
+    <div class="hero-bio" id="fatherBio"></div>
+    <p id="heroSubtitle"></p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab('dua', this)">أدعية له</button>
+    <button class="tab-btn" onclick="openTab('sabah', this)">أذكار الصباح</button>
+    <button class="tab-btn" onclick="openTab('masaa', this)">أذكار المساء</button>
+    <button class="tab-btn" onclick="openTab('tasbih', this)">مسبحة</button>
+  </nav>
+
+  <main>
+    <section id="dua" class="section active"></section>
+    <section id="sabah" class="section"></section>
+    <section id="masaa" class="section"></section>
+
+    <section id="tasbih" class="section">
+      <div class="card tasbih-box">
+        <div class="tasbih-pills" id="tasbihChoices"></div>
+        <div class="active-dhikr-label" id="activeDhikrLabel">سبحان الله وبحمده</div>
+
+        <button class="tasbih-circle" onclick="incrementTasbih()">
+          <div id="tasbihCount">0</div>
+          <span>اضغط هنا للتسبيح</span>
+        </button>
+
+        <div>
+          <button class="reset-btn" onclick="resetTasbih()">تصفير العداد</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="bottom-box" id="optionalSection">
+    <h3 id="bottomTitle"></h3>
+    <p id="bottomDescription"></p>
+    <div class="btn-row">
+      <button class="btn btn-share" id="shareBtnLabel" onclick="sharePage()"></button>
+      <a id="whatsappBotBtn" class="btn btn-bot" target="_blank" rel="noopener"></a>
+      <a id="downloadBotBtn" class="btn btn-download" download></a>
+    </div>
+  </aside>
+
+  <p class="footer-note" id="footerNote"></p>
+</div>
+
+<script>
+  // =========================================================================
+  // =========================================================================
+  const CONFIG = {
+    badgeText: "صدقة جارية",
+    fatherName: "المغفور له بإذن الله والدي الحبيب / رفعت رمضان",
+    fatherBio: "أبٌ فاضل ربّى أربعة أبناء على الخير والخلق الطيب، نسأل الله أن يجعل برّهم ودعاءهم نورًا له في قبره.",
+    subtitle: "اللهم اجعل كل حرفٍ يُقرأ هنا نورًا له في قبره، ورفعةً لدرجاته في الجنة، واجمعنا به في الفردوس الأعلى.",
+
+    photoUrl: "baba_pic2.jpg",
+    photoPosition: "48% 22%",
+
+    tasbihList: [
+      "سبحان الله وبحمده",
+      "أستغفر الله العظيم",
+      "الحمد لله",
+      "لا إله إلا الله",
+      "الله أكبر",
+      "اللهم صلِّ على محمد",
+      "اللهم اغفر لوالدي وارحمه"
+    ],
+
+    bottomTitle: "شارك الأجر مع من تحب",
+    bottomDescription: "يمكنك مشاركة رابط الصفحة مع أهلك وأصدقائك لتعم الفائدة ويكون أجرها متصلًا لوالدي.",
+    shareButtonText: "مشاركة الرابط عبر واتساب",
+
+    whatsappBotLink: "",
+    whatsappBotButtonText: "فتح بوت الأذكار على واتساب",
+
+    downloadBotLink: "",
+    downloadBotButtonText: "تحميل البوت / الملف",
+
+    footerNote: "نسألكم الدعاء له بالرحمة والمغفرة 🤍",
+
+    duas: [
+      { text: "اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله، واغسله بالماء والثلج والبرد، ونقِّه من الخطايا كما ينقّى الثوب الأبيض من الدنس.", count: 1 },
+      { text: "اللهم اجعل قبره روضة من رياض الجنة، ولا تجعله حفرة من حفر النار، اللهم مدّ له في قبره مدّ بصره، وافرش قبره من فراش الجنة.", count: 1 },
+      { text: "اللهم إن كان محسنًا فزد في إحسانه، وإن كان مسيئًا فتجاوز عن سيئاته، اللهم آنس وحدته، وآنسه في غربته، واجعل القرآن الكريم شفيعًا له.", count: 1 },
+      { text: "اللهم اجمعنا به في جنات النعيم على سرر متقابلين، واجعل ما قدّمه في حياته في ميزان حسناته يا أرحم الراحمين.", count: 1 },
+      { text: "اللهم أبدله دارًا خيرًا من داره، وأهلًا خيرًا من أهله، وأدخله الجنة بغير حساب ولا سابقة عذاب.", count: 1 },
+      { text: "اللهم أنزل على قبره الضياء والنور، والفسحة والسرور، اللهم جازه بالحسنات إحسانًا، وبالسيئات عفوًا وغفرانًا.", count: 1 },
+      { text: "اللهم إنه عبدك وابن عبدك، خرج من الدنيا وسعتها، ومحبوبه وأحبائه فيها، إلى ظلمة القبر وما هو لاقيه، اللهم فثبّته عند السؤال.", count: 1 },
+      { text: "اللهم يمّن كتابه، ويسّر حسابه، وثقّل بالحسنات ميزانه، وثبّت على الصراط أقدامه، وأسكنه في أعلى الجنات بجوار حبيبك ومصطفاك ﷺ.", count: 1 },
+      { text: "اللهم اجعل ما أصابه من مرض أو تعب في الدنيا كفارةً لذنوبه، ورفعةً لدرجاته في عليين.", count: 1 },
+      { text: "اللهم اغفر له عدد من ذكرَك وشكرَك، وعدد من سبّحك وكبّرك، واجعل قبره نورًا يتجدد إلى يوم يبعثون.", count: 1 },
+      { text: "اللهم أظلّه تحت عرشك يوم لا ظل إلا ظلك ولا باقي إلا وجهك، اللهم بيّض وجهه يوم تبيضّ وجوه وتسودّ وجوه.", count: 1 },
+      { text: "اللهم اسقه من حوض نبيك محمد ﷺ شربةً هنيئةً مريئةً لا يظمأ بعدها أبدًا.", count: 1 },
+      { text: "اللهم اجعل ذريته وأبناءه امتدادًا لعمله الصالح، وتقبّل كل دعاءٍ وصدقةٍ تُهدى إليه يا أكرم الأكرمين.", count: 1 },
+      { text: "اللهم ارحمه رحمةً تسع السماوات والأرض، واجعل عيدَه في الجنة أجمل، واجمعنا به في الفردوس الأعلى بلا فراق.", count: 1 }
+    ],
+
+    sabah: [
+      { text: "آية الكرسي: ﴿ٱللَّهُ لَاۤ إِلَـٰهَ إِلَّا هُوَ ٱلۡحَیُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِی ٱلسَّمَـٰوَ ٰتِ وَمَا فِی ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِی يَشۡفَعُ عِندَهُۥۤ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَیۡءࣲ مِّنۡ عِلۡمِهِۦۤ إِلَّا بِمَا شَاۤءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَـٰوَ ٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِیُّ ٱلۡعَظِيمُ ٢٥٥﴾", count: 1 },
+      { text: "سورة الإخلاص: ﴿قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ﴾", count: 3 },
+      { text: "سورة الفلق: ﴿قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِی ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾", count: 3 },
+      { text: "سورة الناس: ﴿قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ﴾", count: 3 },
+      { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+      { text: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.", count: 1 },
+      { text: "اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك.", count: 4 },
+      { text: "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", count: 1 },
+      { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", count: 3 },
+      { text: "اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت.", count: 3 },
+      { text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", count: 7 },
+      { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا ورسولًا.", count: 3 },
+      { text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.", count: 1 },
+      { text: "اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا.", count: 1 },
+      { text: "سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", count: 3 },
+      { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+      { text: "سبحان الله وبحمده.", count: 100 }
+    ],
+
+    masaa: [
+      { text: "آية الكرسي: ﴿ٱللَّهُ لَاۤ إِلَـٰهَ إِلَّا هُوَ ٱلۡحَیُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِی ٱلسَّمَـٰوَ ٰتِ وَمَا فِی ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِی يَشۡفَعُ عِندَهُۥۤ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَیۡءࣲ مِّنۡ عِلۡمِهِۦۤ إِلَّا بِمَا شَاۤءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَـٰوَ ٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِیُّ ٱلۡعَظِيمُ ٢٥٥﴾", count: 1 },
+      { text: "سورة الإخلاص: ﴿قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ﴾", count: 3 },
+      { text: "سورة الفلق: ﴿قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِی ٱلۡعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾", count: 3 },
+      { text: "سورة الناس: ﴿قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ﴾", count: 3 },
+      { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+      { text: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.", count: 1 },
+      { text: "اللهم إني أمسيت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك.", count: 4 },
+      { text: "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", count: 1 },
+      { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", count: 3 },
+      { text: "اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت.", count: 3 },
+      { text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", count: 7 },
+      { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا ورسولًا.", count: 3 },
+      { text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.", count: 1 },
+      { text: "أعوذ بكلمات الله التامات من شر ما خلق.", count: 3 },
+      { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+      { text: "سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", count: 3 },
+      { text: "أستغفر الله العظيم وأتوب إليه.", count: 100 }
+    ]
+  };
+  // =========================================================================
+
+  document.title = `صدقة جارية - ${CONFIG.fatherName}`;
+  document.getElementById("badgeText").textContent = CONFIG.badgeText;
+  document.getElementById("fatherName").textContent = CONFIG.fatherName;
+  document.getElementById("heroSubtitle").textContent = CONFIG.subtitle;
+  document.getElementById("bottomTitle").textContent = CONFIG.bottomTitle;
+  document.getElementById("bottomDescription").textContent = CONFIG.bottomDescription;
+  document.getElementById("shareBtnLabel").textContent = CONFIG.shareButtonText;
+  document.getElementById("footerNote").textContent = CONFIG.footerNote;
+
+  const bioEl = document.getElementById("fatherBio");
+  if (CONFIG.fatherBio) {
+    bioEl.textContent = CONFIG.fatherBio;
+  } else {
+    bioEl.style.display = "none";
+  }
+
+  const photoEl = document.getElementById("fatherPhoto");
+  if (CONFIG.photoUrl) {
+    photoEl.src = CONFIG.photoUrl;
+    photoEl.style.objectPosition = CONFIG.photoPosition || "48% 22%";
+  } else {
+    photoEl.style.display = "none";
+  }
+
+  const botBtn = document.getElementById("whatsappBotBtn");
+  if (CONFIG.whatsappBotLink) {
+    botBtn.href = CONFIG.whatsappBotLink;
+    botBtn.textContent = CONFIG.whatsappBotButtonText;
+  } else {
+    botBtn.style.display = "none";
+  }
+
+  const dlBtn = document.getElementById("downloadBotBtn");
+  if (CONFIG.downloadBotLink) {
+    dlBtn.href = CONFIG.downloadBotLink;
+    dlBtn.textContent = CONFIG.downloadBotButtonText;
+  } else {
+    dlBtn.style.display = "none";
+  }
+
+  function renderCards(sectionId, items) {
+    const container = document.getElementById(sectionId);
+    items.forEach((item) => {
+      let remaining = item.count;
+      const card = document.createElement("div");
+      card.className = "card dhikr-card";
+      card.innerHTML = `
+        <div class="dhikr-text">${item.text}</div>
+        <div class="card-footer">
+          <span>اضغط على البطاقة للعد</span>
+          <span class="count-pill">${remaining}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        if (remaining > 0) {
+          remaining--;
+          if (navigator.vibrate) navigator.vibrate(25);
+          const pill = card.querySelector(".count-pill");
+          if (remaining === 0) {
+            pill.textContent = "تم ✓";
+            card.classList.add("done");
+          } else {
+            pill.textContent = remaining;
+          }
+        }
+      });
+      container.appendChild(card);
+    });
+  }
+
+  renderCards("dua", CONFIG.duas);
+  renderCards("sabah", CONFIG.sabah);
+  renderCards("masaa", CONFIG.masaa);
+
+  let tasbihCount = 0;
+  const choicesBox = document.getElementById("tasbihChoices");
+  const activeLabel = document.getElementById("activeDhikrLabel");
+
+  CONFIG.tasbihList.forEach((phrase, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "dhikr-choice" + (idx === 0 ? " active" : "");
+    btn.textContent = phrase;
+    btn.onclick = () => {
+      document.querySelectorAll(".dhikr-choice").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeLabel.textContent = phrase;
+      resetTasbih();
+    };
+    choicesBox.appendChild(btn);
+  });
+
+  if (CONFIG.tasbihList.length > 0) {
+    activeLabel.textContent = CONFIG.tasbihList[0];
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function incrementTasbih() {
+    tasbihCount++;
+    if (navigator.vibrate) navigator.vibrate(30);
+    document.getElementById("tasbihCount").textContent = tasbihCount;
+  }
+
+  function resetTasbih() {
+    tasbihCount = 0;
+    document.getElementById("tasbihCount").textContent = 0;
+  }
+
+  function sharePage() {
+    const msg = `صدقة جارية على روح ${CONFIG.fatherName} رحمه الله — أدعية وأذكار:\n${window.location.href}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+</script>
+</body>
+</html>
